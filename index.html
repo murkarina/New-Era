@@ -90,7 +90,7 @@ body{background:#F7F5F2;color:#39342F;font-size:15px;line-height:1.5} .course-to
 /* Unified page background; lesson accents and cards remain unchanged. */
 html, body { background: #F5F3F0; }
 .course-top { background: #F5F3F0; }
-</style><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F5F3F0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="New Era"></head><body><div class="course-top"><nav id="courseNav" aria-label="Навигация по учебнику"></nav></div>
+</style><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F5F3F0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="New Era"><style>.volume-grid button:disabled,.course-list button:disabled{opacity:.55;cursor:default;pointer-events:none;box-shadow:none;transform:none}.volume-grid button:disabled{background:#fff;border-color:#E5DFDA;border-top-color:#A0ADC2}.volume-grid button:disabled:last-child{border-top-color:#AB92BF}</style></head><body><div class="course-top"><nav id="courseNav" aria-label="Навигация по учебнику"></nav></div>
 <main id="courseLanding" class="course-heading"></main><div id="lessonContent"><div class="course-heading"><h1 id="lessonTitle"></h1></div><div class="shell"><header><div class="tag" id="deckCount">Урок 6 · Часть 1 · 15 слов</div></header><div class="deck-tabs" role="tablist" aria-label="Наборы слов"></div><p class="note" id="deckNote"></p><div class="layout"><aside><nav id="nav" aria-label="Режимы обучения"></nav></aside><main class="panel" id="main"></main></div><details><summary>Словарь и состав иероглифов</summary><p class="muted">Знакомься с важными частями иероглифов и их значениями. Они помогают запоминать написание. Значение части — подсказка для памяти, а не перевод всего слова.</p><div id="dictionary" class="reference"></div><h3>Полезные части и их значения</h3><div id="usefulParts" class="reference"></div><h3>Части для сборки</h3><div id="structure" class="reference"></div><p class="note">При сборке части показаны отдельно и обозначают свои позиции. После проверки показывается настоящий цельный иероглиф. Внутри него форма и пропорции частей могут отличаться.</p></details><footer>Практика китайского · Можно заниматься в своём темпе</footer></div>
 </div><script>
 'use strict';
@@ -365,12 +365,13 @@ function checkTones(){if(!typingOK)return;const ok=syllables().every((s,i)=>tone
 function enterShortcut(event){if(event.key!=='Enter'||event.repeat||event.isComposing||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey||reviewSelecting)return;const el=event.target;if(el&&el.closest&&el.closest('button')&&el.id!=='flip')return;if(el&&['SELECT','TEXTAREA'].includes(el.tagName))return;if(el&&el.tagName==='INPUT'&&el.id!=='pinyinInput')return;let action=null;if(!queue.length)return;if(mode==='pairs'){if(donePairs.size===pairWords.length)action=pairs;}else if(index>=queue.length){action=()=>start(mode);}else if(mode==='typing'){action=enterReady?next:checkPinyin;}else if(['cards','recall','errors'].includes(mode)){action=revealed?next:flip;}else if(['reading','listen'].includes(mode)){if(locked)action=next;}else if(mode==='word'){action=locked?next:checkTiles;}else if(mode==='component'){action=locked?next:checkComponent;}else if(mode==='restore'){if(memoryPhase)action=memoryStyle==='draw'?beginWriting:hideSample;else if(memoryStyle==='draw')action=drawingChecked?next:compareWriting;else action=locked?next:checkWordParts;}if(action){event.preventDefault();action();}}
 document.addEventListener('keydown',enterShortcut,true);
 
-const LESSON_TITLES=['认识新学生','住校内还是住校外？','我每天都吃食堂','我想借《马可波罗游记》','手机付款就可以','周末去爬长城吧','要舒适还是美丽？','社团','我们得了亚军','参观新农村','摘下星星送给你','我坐高铁去扬州','来我的家乡旅行吧','晴晴家的四合院','你知道鉴真吗？','假期我要去实习'];
+const LESSON_TITLES=['认识新学生','住校内还是住校外？','我每天都吃食堂','我想借《马可波罗游记》','手机付款就可以','周末去爬长城吧','要舒适还是美丽？','你想加入社团吗？','我们得了亚军','参观新农村','摘下星星送给你','我坐高铁去扬州','来我的家乡旅行吧','晴晴家的四合院','你知道鉴真吗？','假期我要去实习'];
 const COURSE_THEMES=[["#D5A0A8", "#F7F5F2", "#FFFFFF", "#E7D6D9", "#684F48"], ["#9CA764", "#F1E8C7", "#FFFDF7", "#D8DDBB", "#4E582E"], ["#84B3CE", "#F5EEDD", "#FFFDF8", "#C9DDE7", "#16587B"], ["#AB92BF", "#FDF1E2", "#FFFCF8", "#DDD0E6", "#655A7C"], ["#DCAE96", "#F5EBDC", "#FFFDF9", "#A5B890", "#684F48"], ["#A0ADC2", "#DCE4EF", "#FFFFFF", "#D0D9E5", "#394E6E"], ["#F29AA5", "#FFF1E6", "#FFFCF8", "#789B59", "#514638"], ["#9FB2AC", "#FFF9EB", "#FFFDF8", "#D3DFD8", "#5D0D18"], ["#D6E9ED", "#F9E7C7", "#FFFDF8", "#CCD6D6", "#684F48"], ["#C7CED6", "#F6EDDD", "#FFFDF9", "#DBD9D9", "#555159"], ["#EE9F80", "#F7F5F2", "#FFFFFF", "#EBC8B8", "#684F48"], ["#C4BCB0", "#EEE8DF", "#FFFDF9", "#DED7CC", "#2C365A"], ["#6E88B0", "#F2E0D0", "#FFFDF9", "#D2DDE7", "#394E6E"], ["#DCD1C7", "#F7F5F2", "#FFFFFF", "#C8B9AC", "#616F84"], ["#94A5B3", "#E2DCD0", "#FFFDF9", "#D4D9BD", "#56562D"], ["#D3968C", "#F7F4D5", "#FFFDF7", "#839958", "#0A3323"]];
 const VOLUME_ONE_TITLES={"1": "你也是留学生吗？", "2": "怎么办？", "3": "这个小女孩儿是谁？", "4": "听听周杰伦的歌吧", "5": "武汉是个好地方", "6": "声音小点儿，可以吗？", "7": "要不再说吧", "8": "帮我复习汉字吧", "9": "别难过了", "10": "我想养只小狗", "11": "换一个新的", "12": "你哪儿不舒服？", "13": "你喜欢踢足球吗？", "14": "对不起，我迟到了", "15": "你们国家怎么庆祝新年？", "16": "你有什么打算？"};
 let activeVolume=1;
 let activeLesson=1;
 function selectLesson(n){
+  if(!VOLUMES[activeVolume]?.[n])return;
   activeLesson=n;
   document.documentElement.style.setProperty("--button-ink",n===13?"#101820":"#292622");
   const title=activeVolume===1?VOLUME_ONE_TITLES[n]:LESSON_TITLES[n-1];
@@ -417,16 +418,17 @@ function showHome(){
   showLanding('Выбор части');
   $('courseNav').innerHTML='<span class=site-brand><img src="icon-192.png" alt=""> New Era</span>';
   resetCourseTheme();
-  $('courseLanding').innerHTML='<div class="home-hero"><div class="eyebrow">ТРЕНАЖЁР КИТАЙСКОГО ЯЗЫКА</div><h1>New Era<br>Spoken Chinese</h1><p>Выбери урок и повторяй слова в удобном темпе.</p></div><h2>Выбери часть учебника</h2><div class="volume-grid"><button onclick="showVolume(1)"><strong lang="zh-CN">初级 1</strong><span>Первая часть</span><small>9 готовых уроков из 16 →</small></button><button onclick="showVolume(2)"><strong lang="zh-CN">初级 2</strong><span>Вторая часть</span><small>8 готовых уроков из 16 →</small></button></div>';
+  $('courseLanding').innerHTML='<div class="home-hero"><div class="eyebrow">ТРЕНАЖЁР КИТАЙСКОГО ЯЗЫКА</div><h1>New Era<br>Spoken Chinese</h1><p>Выбери урок и повторяй слова в удобном темпе.</p></div><h2>Выбери часть учебника</h2><div class="volume-grid"><button onclick="showVolume(1)"><strong lang="zh-CN">初级 1</strong><span>Первая часть</span><small>9 готовых уроков из 16 →</small></button><button onclick="showVolume(2)"><strong lang="zh-CN">初级 2</strong><span>Вторая часть</span><small>8 готовых уроков из 16 →</small></button><button disabled><strong lang="zh-CN">中级 1</strong></button><button disabled><strong lang="zh-CN">中级 2</strong></button></div>';
 }
 function showVolume(volume){
+  if(![1,2].includes(volume))return;
   showLanding('初级'+volume);
   resetCourseTheme();
   $('courseNav').innerHTML='<button onclick="showHome()">Главная</button>';
   activeVolume=volume;
   const entries=Object.keys(VOLUME_ONE_TITLES).map(n=>{
     const title=volume===1?VOLUME_ONE_TITLES[n]:LESSON_TITLES[n-1];
-    if(!VOLUMES[volume][n])return `<li style="--lesson-color:${COURSE_THEMES[(n-1)%COURSE_THEMES.length][0]}"><button disabled>Урок ${n} · <span lang="zh-CN">${title}</span> <small>В подготовке</small></button></li>`;
+    if(!VOLUMES[volume][n])return `<li style="--lesson-color:${COURSE_THEMES[(n-1)%COURSE_THEMES.length][0]}"><button disabled>Урок ${n} · <span lang="zh-CN">${title}</span></button></li>`;
     return `<li style="--lesson-color:${COURSE_THEMES[(n-1)%COURSE_THEMES.length][0]}"><button onclick="selectLesson(${n})">Урок ${n}${title?` · <span lang="zh-CN">${title}</span>`:''}</button></li>`;
   }).join('');
   $('courseLanding').innerHTML=`<h1 lang="zh-CN">初级${volume}</h1>`+(entries?`<ul class="course-list">${entries}</ul>`:'<p>Уроки появятся здесь после добавления материалов.</p>');
